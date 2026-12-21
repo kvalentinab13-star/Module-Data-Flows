@@ -70,3 +70,28 @@ let hogwarts = [
     occupation: "Teacher",
   },
 ];
+
+function peopleInGryffindor(hogwarts) {
+  const names = [];
+  for (let person of hogwarts) {
+    const { house, firstName, lastName } = person;
+    if (house === "Gryffindor") {
+      names.push(firstName + " " + lastName);
+    }
+  }
+  return names;
+}
+console.log(peopleInGryffindor(hogwarts));
+
+function teacherWithPets(hogwarts) {
+  const teachers = [];
+  for (let person1 of hogwarts) {
+    const { occupation, pet, firstName, lastName } = person1;
+    if (occupation === "Teacher")
+      if (pet !== null) {
+        teachers.push(firstName + " " + lastName);
+      }
+  }
+  return teachers;
+}
+console.log(teacherWithPets(hogwarts));
