@@ -6,3 +6,18 @@ let order = [
   { itemName: "Hot Coffee", quantity: 2, unitPricePence: 100 },
   { itemName: "Hash Brown", quantity: 4, unitPricePence: 40 },
 ];
+
+function takeOut(order) {
+  const items = [["QTY", "ITEM", "TOTAL"]];
+
+  for (let item of order) {
+    const { itemName, quantity, unitPricePence } = item;
+    items.push([
+      quantity,
+      itemName,
+      ((quantity * unitPricePence) / 100).toFixed(2),
+    ]);
+  }
+  return items;
+}
+console.log(takeOut(order));
